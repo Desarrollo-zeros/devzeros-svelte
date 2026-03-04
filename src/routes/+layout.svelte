@@ -10,6 +10,11 @@
     scanline.className = 'scanline';
     document.body.appendChild(scanline);
     
+    // Register Service Worker for aggressive offline caching
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/service-worker.js');
+    }
+    
     return () => {
       scanline.remove();
     };

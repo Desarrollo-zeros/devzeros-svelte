@@ -13,13 +13,26 @@
 </script>
 
 <svelte:head>
-  <title>DevZeros S.A.S — Creadores de Posibilidades</title>
-  <meta name="description" content="DevZeros transforma ideas en soluciones de software que impulsan el crecimiento digital de empresas colombianas. Desarrollo web, apps móviles, UX/UI, automatización y más." />
-  <meta name="keywords" content="desarrollo web, software, Colombia, Valledupar, apps móviles, UX/UI, automatización, cloud, e-commerce" />
-  <meta property="og:title" content="DevZeros S.A.S — Creadores de Posibilidades" />
-  <meta property="og:description" content="Transformamos ideas en soluciones de software que impulsan el crecimiento digital." />
+  <title>DevZeros S.A.S — Desarrollo de Software e IA en Colombia</title>
+  <meta name="description" content="DevZeros transforma ideas en soluciones de software de élite. Desarrollo web moderno, apps móviles a medida y automatización con IA desde Valledupar, Colombia." />
+  <meta name="keywords" content="DevZeros, desarrollo de software, desarrollo web, Valledupar, Colombia, aplicaciones móviles, software a medida, IA, automatización" />
+  <meta name="author" content="DevZeros S.A.S" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://devzeros.com" />
+  
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="DevZeros" />
+  <meta property="og:title" content="DevZeros S.A.S — Creadores de Posibilidades Digitales" />
+  <meta property="og:description" content="Transformamos ideas en soluciones de software que impulsan el crecimiento digital con IA y automatización." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://devzeros.com" />
+  <meta property="og:image" content="https://devzeros.com/images/logo-devzeros.png" />
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DevZeros S.A.S — Software de Élite" />
+  <meta name="twitter:description" content="Desarrollo web moderno, apps móviles y automatización empresarial." />
+  <meta name="twitter:image" content="https://devzeros.com/images/logo-devzeros.png" />
 </svelte:head>
 
 <Hero />

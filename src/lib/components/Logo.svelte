@@ -6,8 +6,10 @@
 <a href="#inicio" class="flex items-center gap-3 no-underline group">
   {#if useImage}
     <img 
-      src="/images/logo-devzeros.png" 
+      src="/images/logo-devzeros.webp" 
       alt="DevZeros" 
+      width="185"
+      height="48"
       class="h-12 w-auto transition-transform duration-300 group-hover:scale-105"
     />
   {:else}

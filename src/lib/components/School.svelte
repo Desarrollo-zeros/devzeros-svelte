@@ -69,17 +69,17 @@
             <span class="text-white font-bold tracking-wide">Inscripciones Abiertas</span>
           </div>
           
-          <h4 class="font-orbitron text-xl text-dev-primary font-bold mb-2">Próximo Bootcamp: 15 Abril 2026</h4>
+          <h3 class="font-orbitron text-xl text-dev-primary font-bold mb-2">Próximo Bootcamp: 15 Abril 2026</h3>
           <p class="text-sm text-gray-400 mb-4">Aprende Desarrollo Full Stack e IA con proyectos reales. <strong class="text-white">Solo 12 cupos disponibles.</strong></p>
           
           <div class="grid grid-cols-2 gap-4 pt-4 border-t border-white/5">
             <div>
               <div class="font-orbitron font-black text-2xl text-white">250+</div>
-              <div class="text-[10px] uppercase tracking-wider text-gray-500 font-mono-tech mt-1">Egresados</div>
+              <div class="text-[0.625rem] uppercase tracking-wider text-gray-500 font-mono-tech mt-1">Egresados</div>
             </div>
             <div>
               <div class="font-orbitron font-black text-2xl text-white">85%</div>
-              <div class="text-[10px] uppercase tracking-wider text-gray-500 font-mono-tech mt-1">Empleabilidad</div>
+              <div class="text-[0.625rem] uppercase tracking-wider text-gray-500 font-mono-tech mt-1">Empleabilidad</div>
             </div>
           </div>
         </div>

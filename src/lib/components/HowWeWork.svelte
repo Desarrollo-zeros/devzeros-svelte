@@ -72,7 +72,7 @@
             {step.num}
           </div>
           <div class="text-center md:text-left">
-            <h4 class="font-bold text-white text-lg mb-2">{step.title}</h4>
+            <h3 class="font-bold text-white text-lg mb-2">{step.title}</h3>
             <p class="text-gray-400 text-sm leading-relaxed">{step.desc}</p>
           </div>
         </div>
@@ -110,7 +110,12 @@
     <!-- CTA Secundario sugerido por el reporte -->
     <div class="mt-16 text-center opacity-0 {visible ? 'animate-fade-up' : ''}" style="animation-delay: 800ms">
       <div class="flex flex-wrap justify-center gap-4">
-        <a href="mailto:admin@devzeros.com" class="btn-primary">Solicitar Cotización Exacta</a>
+        <button 
+          on:click={() => window.dispatchEvent(new CustomEvent('open-chatbot'))}
+          class="btn-primary"
+        >
+          Solicitar Cotización Exacta
+        </button>
         <a href="#clientes" class="btn-outline">Ver Ejemplos de Resultados</a>
       </div>
     </div>

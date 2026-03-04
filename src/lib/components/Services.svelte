@@ -69,7 +69,12 @@
           Servicios que<br><span class="text-[#C8005A] drop-shadow-[0_0_20px_rgba(200,0,90,0.5)]">impulsan tu empresa</span>
         </h2>
       </div>
-      <a href="mailto:admin@devzeros.com" class="btn-outline mt-6 md:mt-0">Solicitar Cotización</a>
+      <button 
+        on:click={() => window.dispatchEvent(new CustomEvent('open-chatbot'))}
+        class="btn-outline mt-6 md:mt-0"
+      >
+        Solicitar Cotización
+      </button>
     </div>
     
     <!-- Services Grid -->

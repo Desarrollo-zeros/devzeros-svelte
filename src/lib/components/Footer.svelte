@@ -30,7 +30,7 @@
       <!-- Brand & Socials (Spans 2 cols) -->
       <div class="lg:col-span-2">
         <div class="flex items-center gap-3">
-          <img src="/images/logo-devzeros.png" alt="DevZeros" class="h-12 w-auto"/>
+          <img src="/images/logo-devzeros.webp" alt="DevZeros" width="185" height="48" loading="lazy" class="h-12 w-auto"/>
         </div>
         <p class="text-sm text-dev-muted mt-4 leading-relaxed font-light max-w-sm">
           Creadores de posibilidades digitales. Software a medida, automatización y educación tecnológica.
@@ -39,8 +39,8 @@
         <div class="mt-4 p-3 bg-white/5 border border-white/10 rounded-lg inline-block">
           <p class="font-mono-tech text-xs text-gray-300">
             <strong class="text-white">DevZeros S.A.S</strong><br>
-            <span class="text-[#C8005A]">NIT:</span> 901.815.118-2<br>
-            <span class="text-gray-500 text-[10px]">Cámara de Comercio de Valledupar</span>
+            <span class="text-[#FF1A7B]">NIT:</span> 901.815.118-2<br>
+            <span class="text-gray-400 text-[0.625rem]">Cámara de Comercio de Valledupar</span>
           </p>
         </div>
 
@@ -52,7 +52,7 @@
             </div>
             <div>
               <div class="text-xs text-white font-bold group-hover:text-[#0077b5] transition-colors">LinkedIn</div>
-              <div class="text-[10px] text-gray-500 font-mono-tech">15K+ Seguidores</div>
+              <div class="text-[0.625rem] text-gray-400 font-mono-tech">15K+ Seguidores</div>
             </div>
           </a>
           
@@ -62,7 +62,7 @@
             </div>
             <div>
               <div class="text-xs text-white font-bold group-hover:text-gray-300 transition-colors">GitHub</div>
-              <div class="text-[10px] text-gray-500 font-mono-tech">40+ Repos</div>
+              <div class="text-[0.625rem] text-gray-400 font-mono-tech">40+ Repos</div>
             </div>
           </a>
         </div>
@@ -70,7 +70,7 @@
       
       <!-- Services -->
       <div>
-        <h4 class="font-orbitron text-xs tracking-[0.13em] uppercase text-dev-primary mb-5">Servicios</h4>
+        <h3 class="font-orbitron text-xs tracking-[0.13em] uppercase text-[#FF1A7B] mb-5">Servicios</h3>
         <ul class="space-y-2">
           {#each services as service}
             <li>
@@ -84,7 +84,7 @@
       
       <!-- Company -->
       <div>
-        <h4 class="font-orbitron text-xs tracking-[0.13em] uppercase text-dev-primary mb-5">Empresa</h4>
+        <h3 class="font-orbitron text-xs tracking-[0.13em] uppercase text-[#FF1A7B] mb-5">Empresa</h3>
         <ul class="space-y-2">
           {#each company as item}
             <li>
@@ -103,7 +103,7 @@
       
       <!-- Contact & Locations -->
       <div>
-        <h4 class="font-orbitron text-xs tracking-[0.13em] uppercase text-dev-primary mb-5">Contacto</h4>
+        <h3 class="font-orbitron text-xs tracking-[0.13em] uppercase text-[#FF1A7B] mb-5">Contacto</h3>
         <ul class="space-y-3 mb-6">
           {#each contact as item}
             <li class="flex items-start gap-2">
@@ -155,23 +155,23 @@
     
     <!-- Bottom -->
     <div class="pt-6 border-t border-dev-primary/10 flex flex-col md:flex-row justify-between items-center gap-4">
-      <p class="font-mono-tech text-xs text-dev-muted/60 tracking-wide order-2 md:order-1">
+      <p class="font-mono-tech text-xs text-gray-400 tracking-wide order-2 md:order-1">
         © 2026 DevZeros S.A.S — Todos los derechos reservados
       </p>
       <div class="flex flex-wrap gap-4 order-1 md:order-2 justify-center">
-        <a href="https://www.instagram.com/devzer0s/?hl=en" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-xs text-dev-muted/40 hover:text-dev-primary transition-colors flex items-center gap-1">
+        <a href="https://www.instagram.com/devzer0s/?hl=en" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-xs text-gray-400 hover:text-[#FF1A7B] transition-colors flex items-center gap-1">
           <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg> 
           Instagram
         </a>
-        <a href="https://www.facebook.com/DevZerosSAS" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-xs text-dev-muted/40 hover:text-dev-primary transition-colors flex items-center gap-1">
+        <a href="https://www.facebook.com/DevZerosSAS" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-xs text-gray-400 hover:text-[#FF1A7B] transition-colors flex items-center gap-1">
           <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
           Facebook SAS
         </a>
-        <a href="https://www.facebook.com/DevzerosSchool/" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-xs text-dev-muted/40 hover:text-dev-primary transition-colors flex items-center gap-1">
+        <a href="https://www.facebook.com/DevzerosSchool/" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-xs text-gray-400 hover:text-[#FF1A7B] transition-colors flex items-center gap-1">
           <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
           School
         </a>
-        <a href="https://devzeros.com" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-xs text-dev-muted/40 hover:text-dev-primary transition-colors">
+        <a href="https://devzeros.com" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-xs text-gray-400 hover:text-[#FF1A7B] transition-colors">
           devzeros.com
         </a>
       </div>

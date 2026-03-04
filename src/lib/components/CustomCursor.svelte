@@ -8,6 +8,7 @@
   let targetX = 0;
   let targetY = 0;
   let rafId;
+  let isHovering = false;
   
   onMount(() => {
     const handleMouseMove = (e) => {
@@ -15,8 +16,7 @@
       targetY = e.clientY;
       
       if (cursor) {
-        cursor.style.left = targetX + 'px';
-        cursor.style.top = targetY + 'px';
+        cursor.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%) scale(${isHovering ? 2.2 : 1})`;
       }
     };
     
@@ -25,8 +25,7 @@
       ringY += (targetY - ringY) * 0.12;
       
       if (cursorRing) {
-        cursorRing.style.left = ringX + 'px';
-        cursorRing.style.top = ringY + 'px';
+        cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
       }
       
       rafId = requestAnimationFrame(animateRing);
@@ -34,11 +33,11 @@
     
     // Hover effects
     const addHoverEffects = () => {
-      const interactiveElements = document.querySelectorAll('a, button, .service-card, .client-item, .course-item');
+      const interactiveElements = document.querySelectorAll('a, button, [role="button"], .cursor-pointer, .service-card, .client-item, .course-item');
       
       interactiveElements.forEach(el => {
         el.addEventListener('mouseenter', () => {
-          if (cursor) cursor.style.transform = 'translate(-50%, -50%) scale(2.2)';
+          isHovering = true;
           if (cursorRing) {
             cursorRing.style.width = '54px';
             cursorRing.style.height = '54px';
@@ -47,7 +46,7 @@
         });
         
         el.addEventListener('mouseleave', () => {
-          if (cursor) cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+          isHovering = false;
           if (cursorRing) {
             cursorRing.style.width = '38px';
             cursorRing.style.height = '38px';
@@ -72,13 +71,14 @@
 <!-- Custom Cursor -->
 <div 
   bind:this={cursor}
-  class="fixed w-2.5 h-2.5 bg-[#FF2D8A] rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 transition-transform duration-100"
-  style="box-shadow: 0 0 14px #FF2D8A, 0 0 28px #FF2D8A;"
+  class="fixed top-0 left-0 w-2.5 h-2.5 bg-[#FF2D8A] rounded-full pointer-events-none z-[9999] transition-transform duration-100 ease-out"
+  style="box-shadow: 0 0 14px #FF2D8A, 0 0 28px #FF2D8A; transform: translate3d(-100px, -100px, 0);"
 ></div>
 
 <div 
   bind:this={cursorRing}
-  class="fixed w-[38px] h-[38px] border border-[#C8005A]/40 rounded-full pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2 transition-all duration-200"
+  class="fixed top-0 left-0 w-[38px] h-[38px] border border-[#C8005A]/40 rounded-full pointer-events-none z-[9998] transition-all duration-200 ease-out"
+  style="transform: translate3d(-100px, -100px, 0);"
 ></div>
 
 <style>

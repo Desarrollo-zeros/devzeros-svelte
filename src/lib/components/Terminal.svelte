@@ -86,7 +86,9 @@
     // Auto scroll
     if (termBody) {
       requestAnimationFrame(() => {
-        termBody.scrollTop = termBody.scrollHeight;
+        // Just set to a very large number to scroll to bottom without reading scrollHeight
+        // which triggers a reflow
+        termBody.scrollTop = 99999;
       });
     }
   }
@@ -113,7 +115,7 @@
     <div class="w-3 h-3 rounded-full bg-[#FF5F57]"></div>
     <div class="w-3 h-3 rounded-full bg-[#FEBC2E]"></div>
     <div class="w-3 h-3 rounded-full bg-[#28C840]"></div>
-    <span class="ml-2 text-dev-primary/60 text-[10px] tracking-wider">devzeros-school — bash — 80×24</span>
+    <span class="ml-2 text-dev-primary/60 text-[0.625rem] tracking-wider">devzeros-school — bash — 80×24</span>
   </div>
   
   <div bind:this={termBody} class="p-4 h-56 overflow-y-auto leading-relaxed">

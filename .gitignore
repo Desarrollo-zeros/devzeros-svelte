@@ -67,3 +67,4 @@ vite.config.js.timestamp-*
 
 # Optional: Sentry
 .sentryclirc
+*.zip

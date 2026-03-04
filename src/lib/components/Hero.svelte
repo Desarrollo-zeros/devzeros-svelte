@@ -46,6 +46,10 @@
   });
 </script>
 
+<svelte:head>
+  <link rel="preload" as="image" href="/images/DevZerosaurio.webp" fetchpriority="high" />
+</svelte:head>
+
 <section id="inicio" class="relative pt-12 md:pt-16 lg:pt-20 pb-20 overflow-hidden min-h-[85vh] flex flex-col justify-center">
   <!-- Background Grid -->
   <div class="absolute inset-0 grid-bg opacity-70"></div>
@@ -103,9 +107,78 @@
     <div class="w-px h-20 bg-gradient-to-b from-dev-primary to-transparent"></div>
   </div>
   
-  <!-- Animated SVG Visual - Right Side -->
-  <div class="absolute right-0 top-1/2 -translate-y-1/2 w-full max-w-2xl opacity-30 lg:opacity-100 pointer-events-none z-0">
-    <svg viewBox="0 0 660 660" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+  <!-- Visual Container - Right Side -->
+  <div class="absolute right-0 top-1/2 -translate-y-1/2 w-full max-w-2xl h-[660px] opacity-30 lg:opacity-100 flex items-center justify-center z-0">
+    
+    <!-- LCP Image (Extracted from SVG for preload discovery, positioned via % to match SVG coordinates) -->
+    <div 
+      class="absolute z-10"
+      style="top: 31.8%; left: 31.8%; width: 36.3%; height: 36.3%;"
+      on:mouseleave={() => showPipeline = false}
+      role="none"
+    >
+      {#if !showPipeline}
+        <button 
+          type="button"
+          class="w-full h-full p-0 m-0 border-none bg-transparent cursor-pointer rounded-2xl overflow-hidden block focus:outline-none focus:ring-2 focus:ring-[#C8005A]" 
+          on:click={() => showPipeline = !showPipeline}
+          aria-label="Ver Pipeline de IA"
+        >
+          <img 
+            src="/images/DevZerosaurio.webp" 
+            alt="DevZerosaurio" 
+            class="w-full h-full object-cover" 
+            fetchpriority="high" 
+            decoding="sync"
+          />
+        </button>
+      {:else}
+        <!-- Github Actions Pipeline Visual -->
+        <button 
+          type="button"
+          class="w-full h-full bg-rgba(200,0,90,0.09) border border-[#C8005A] border-[1.3px] rounded-[20px] p-6 cursor-pointer text-left block focus:outline-none focus:ring-2 focus:ring-[#C8005A]"
+          on:click={() => showPipeline = !showPipeline}
+          aria-label="Volver a imagen"
+        >
+          <div class="font-mono">
+            <h3 class="text-[#C8005A] text-base font-bold m-0">CI/CD Pipeline</h3>
+            <p class="text-[#888] text-[10px] m-0 mb-4">Automated workflow</p>
+            
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center gap-3">
+                <div class="w-3 h-3 rounded-full bg-[#238636]"></div>
+                <span class="text-[#7ee787] text-xs">1. Build</span>
+              </div>
+              <div class="w-px h-4 bg-[#238636] ml-1.5 opacity-50 border-l border-dashed border-[#238636]"></div>
+              
+              <div class="flex items-center gap-3">
+                <div class="w-3 h-3 rounded-full bg-[#238636]"></div>
+                <span class="text-[#7ee787] text-xs">2. Test (AI QA)</span>
+              </div>
+              <div class="w-px h-4 bg-[#238636] ml-1.5 opacity-50 border-l border-dashed border-[#238636]"></div>
+              
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-3">
+                  <div class="w-3 h-3 rounded-full bg-[#1f6feb] animate-pulse"></div>
+                  <span class="text-[#a5d6ff] text-xs">3. Deploying...</span>
+                </div>
+                <div class="w-full h-1 bg-[#1f6feb]/30 rounded-full mt-1 ml-[25px] max-w-[120px]">
+                  <div class="h-full bg-[#1f6feb] rounded-full w-full animate-pulse"></div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="mt-4 bg-[#0d1117] border border-[#30363d] rounded p-2 text-[10px]">
+              <div class="text-[#c9d1d9]">&gt; npm run deploy:prod</div>
+              <div class="text-[#238636] mt-1">✓ Success: Live on AWS</div>
+            </div>
+          </div>
+        </button>
+      {/if}
+    </div>
+
+    <!-- Animated SVG Orbit Patterns (Background Layer) -->
+    <svg viewBox="0 0 660 660" xmlns="http://www.w3.org/2000/svg" class="absolute inset-0 w-full h-auto pointer-events-none z-0">
       <defs>
         <radialGradient id="hg" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#C8005A" stop-opacity="0.26"/>
@@ -135,70 +208,16 @@
         <animateTransform attributeName="transform" type="rotate" from="0 330 330" to="360 330 330" dur="46s" repeatCount="indefinite"/>
       </polygon>
       
-      <!-- Center Logo Image or CI/CD Pipeline - Interactive -->
-      <g 
-        transform="translate(200,200)" 
-        on:click={() => showPipeline = !showPipeline} 
-        on:keydown={(e) => { if (e.key === 'Enter' || e.key === ' ') showPipeline = !showPipeline }}
-        class="cursor-pointer" 
-        style="pointer-events: bounding-box;"
-        role="button"
-        tabindex="0"
-        aria-label="Toggle AI Pipeline Demo"
-      >
-        <rect x="0" y="0" width="260" height="260" rx="20" fill="rgba(200,0,90,0.09)" stroke="#C8005A" stroke-width="1.3">
-          <animate attributeName="opacity" values="0.82;1;0.82" dur="4.5s" repeatCount="indefinite"/>
-        </rect>
-        
-        {#if !showPipeline}
-          <image href="/images/DevZerosaurio.png" x="10" y="10" width="240" height="240" preserveAspectRatio="xMidYMid slice" clip-path="inset(0 round 16px)"/>
-        {:else}
-          <!-- Github Actions Pipeline Visual -->
-          <g transform="translate(20, 30)" font-family="monospace">
-            <!-- Title -->
-            <text x="0" y="10" fill="#C8005A" font-size="16" font-weight="bold">CI/CD Pipeline</text>
-            <text x="0" y="25" fill="#888" font-size="10">Automated workflow</text>
-            
-            <!-- Nodes -->
-            <g transform="translate(10, 50)">
-              <!-- Build -->
-              <circle cx="10" cy="10" r="8" fill="#238636" />
-              <text x="30" y="14" fill="#7ee787" font-size="12">1. Build</text>
-              <line x1="10" y1="18" x2="10" y2="42" stroke="#238636" stroke-width="2" stroke-dasharray="4 2">
-                <animate attributeName="stroke-dashoffset" values="6;0" dur="0.5s" repeatCount="indefinite" />
-              </line>
-              
-              <!-- Test -->
-              <circle cx="10" cy="50" r="8" fill="#238636" />
-              <text x="30" y="54" fill="#7ee787" font-size="12">2. Test (AI QA)</text>
-              <line x1="10" y1="58" x2="10" y2="82" stroke="#238636" stroke-width="2" stroke-dasharray="4 2">
-                <animate attributeName="stroke-dashoffset" values="6;0" dur="0.5s" repeatCount="indefinite" />
-              </line>
-              
-              <!-- Deploy -->
-              <circle cx="10" cy="90" r="8" fill="#1f6feb">
-                <animate attributeName="r" values="8;10;8" dur="1s" repeatCount="indefinite" />
-              </circle>
-              <text x="30" y="94" fill="#a5d6ff" font-size="12">3. Deploying...</text>
-              
-              <!-- Progress Bar -->
-              <rect x="30" y="110" width="150" height="4" fill="#1f6feb" rx="2" opacity="0.3"></rect>
-              <rect x="30" y="110" width="10" height="4" fill="#1f6feb" rx="2">
-                <animate attributeName="width" values="0;150" dur="2s" fill="freeze" />
-              </rect>
-            </g>
-            
-            <!-- Code snippet bg -->
-            <rect x="0" y="170" width="220" height="40" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="1" />
-            <text x="10" y="186" fill="#c9d1d9" font-size="10">&gt; npm run deploy:prod</text>
-            <text x="10" y="200" fill="#238636" font-size="10">✓ Success: Live on AWS</text>
-          </g>
-        {/if}
-      </g>
-      
       <circle r="6" fill="#FF1A7B" filter="url(#hgl)" opacity="0.88">
         <animateMotion dur="8s" repeatCount="indefinite" path="M330,330 m-193,0 a193,193 0 1,0 386,0 a193,193 0 1,0 -386,0"/>
       </circle>
+
+      <!-- Center Box Outline -->
+      <g transform="translate(200,200)">
+        <rect x="0" y="0" width="260" height="260" rx="20" fill="transparent" stroke="#C8005A" stroke-width="1.3">
+          <animate attributeName="opacity" values="0.82;1;0.82" dur="4.5s" repeatCount="indefinite"/>
+        </rect>
+      </g>
     </svg>
   </div>
   

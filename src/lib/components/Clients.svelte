@@ -64,12 +64,14 @@
             <img
               src={client.logo}
               alt={client.name}
+              width="120"
+              height="60"
               class="client-logo"
               loading="lazy"
             />
           </div>
-          <span class="mt-2 font-orbitron text-[10px] tracking-wider uppercase text-[#C8005A] leading-tight">
-            {client.name}{#if client.sub}<br><span class="text-[9px] text-gray-500">{client.sub}</span>{/if}
+          <span class="mt-2 font-orbitron text-[0.625rem] tracking-wider uppercase text-[#C8005A] leading-tight">
+            {client.name}{#if client.sub}<br><span class="text-[0.5625rem] text-gray-500">{client.sub}</span>{/if}
           </span>
         </div>
       {/each}
@@ -103,7 +105,7 @@
       <div class="min-w-[300px] md:min-w-[350px] shrink-0 snap-start bg-[#0b0914] border border-[#C8005A]/15 rounded-xl p-8 hover:border-[#C8005A]/40 transition-colors opacity-0 {visible ? 'animate-fade-up' : ''}" style="animation-delay: 400ms">
         <div class="flex items-center gap-4 mb-6">
           <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center border border-white/10 shrink-0 overflow-hidden">
-             <img src="/images/logo-empresas/micav.jpg" alt="ICBF" class="w-full h-full object-cover">
+             <img src="/images/logo-empresas/micav.jpg" alt="ICBF" width="48" height="48" loading="lazy" class="w-full h-full object-cover">
           </div>
           <div>
             <h4 class="font-bold text-white text-lg">ICBF</h4>
@@ -123,7 +125,7 @@
       <div class="min-w-[300px] md:min-w-[350px] shrink-0 snap-start bg-[#0b0914] border border-[#C8005A]/15 rounded-xl p-8 hover:border-[#C8005A]/40 transition-colors opacity-0 {visible ? 'animate-fade-up' : ''}" style="animation-delay: 500ms">
         <div class="flex items-center gap-4 mb-6">
           <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center border border-white/10 shrink-0 overflow-hidden">
-             <img src="/images/logo-empresas/Derco-Colombia.png" alt="Derco Colombia" class="w-full h-full object-contain p-1">
+             <img src="/images/logo-empresas/Derco-Colombia.png" alt="Derco Colombia" width="48" height="48" loading="lazy" class="w-full h-full object-contain p-1">
           </div>
           <div>
             <h4 class="font-bold text-white text-lg">DERCO</h4>
@@ -143,7 +145,7 @@
       <div class="min-w-[300px] md:min-w-[350px] shrink-0 snap-start bg-[#0b0914] border border-[#C8005A]/15 rounded-xl p-8 hover:border-[#C8005A]/40 transition-colors opacity-0 {visible ? 'animate-fade-up' : ''}" style="animation-delay: 600ms">
         <div class="flex items-center gap-4 mb-6">
           <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center border border-white/10 shrink-0 overflow-hidden">
-             <img src="/images/logo-empresas/gpi_constructores_logo.jpg" alt="GPI Constructores" class="w-full h-full object-cover">
+             <img src="/images/logo-empresas/gpi_constructores_logo.jpg" alt="GPI Constructores" width="48" height="48" loading="lazy" class="w-full h-full object-cover">
           </div>
           <div>
             <h4 class="font-bold text-white text-lg">GPI Constructora</h4>
@@ -163,7 +165,7 @@
       <div class="min-w-[300px] md:min-w-[350px] shrink-0 snap-start bg-[#0b0914] border border-[#C8005A]/15 rounded-xl p-8 hover:border-[#C8005A]/40 transition-colors opacity-0 {visible ? 'animate-fade-up' : ''}" style="animation-delay: 700ms">
         <div class="flex items-center gap-4 mb-6">
           <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center border border-white/10 shrink-0 overflow-hidden">
-             <img src="/images/logo-empresas/turismo-pacifico.jpeg" alt="Turismo Pacífico" class="w-full h-full object-cover p-1">
+             <img src="/images/logo-empresas/turismo-pacifico.jpeg" alt="Turismo Pacífico" width="48" height="48" loading="lazy" class="w-full h-full object-cover p-1">
           </div>
           <div>
             <h4 class="font-bold text-white text-lg">Turismo Pacífico</h4>
@@ -183,7 +185,7 @@
       <div class="min-w-[300px] md:min-w-[350px] shrink-0 snap-start bg-[#0b0914] border border-[#C8005A]/15 rounded-xl p-8 hover:border-[#C8005A]/40 transition-colors opacity-0 {visible ? 'animate-fade-up' : ''}" style="animation-delay: 800ms">
         <div class="flex items-center gap-4 mb-6">
           <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center border border-white/10 shrink-0 overflow-hidden">
-             <img src="/images/logo-empresas/mentor360.png" alt="Mentor 360" class="w-full h-full object-contain p-1">
+             <img src="/images/logo-empresas/mentor360.png" alt="Mentor 360" width="48" height="48" loading="lazy" class="w-full h-full object-contain p-1">
           </div>
           <div>
             <h4 class="font-bold text-white text-lg">Mentor 360</h4>

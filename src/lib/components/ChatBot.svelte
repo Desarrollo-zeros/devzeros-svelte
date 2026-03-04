@@ -131,6 +131,10 @@ Contacto: ...
     if (!text || loading) return;
     input = '';
     messages = [...messages, { role: 'user', content: text, ts: now() }];
+    
+    // Auto-focus immediately after clearing the input
+    if (inputEl) inputEl.focus();
+    
     await scrollBottom();
     loading = true;
     const history = messages.map(m => ({ role: m.role, content: m.content }));
@@ -138,6 +142,9 @@ Contacto: ...
     loading = false;
     pushAssistant(reply);
     await scrollBottom();
+    
+    // Refocus again after AI replies 
+    if (inputEl) inputEl.focus();
   }
 
   async function callAI(history) {
@@ -189,13 +196,15 @@ Contacto: ...
     await tick();
     if (chatEl) {
       chatEl.scrollTo({
-        top: chatEl.scrollHeight,
+        top: chatEl.scrollHeight + 150,
         behavior: 'smooth'
       });
       // Fallback in case smooth scroll interrupts immediately on fast dom updates
+    if (chatEl) {
       setTimeout(() => {
-        if (chatEl) chatEl.scrollTop = chatEl.scrollHeight;
-      }, 150);
+        chatEl.scrollTop = chatEl.scrollHeight + 150;
+      }, 300);
+    }
     }
   }
 
@@ -804,5 +813,8 @@ Contacto: ...
       border-radius: 10px;
     }
     .chat-trigger { right: 16px; bottom: 16px; }
+    
+    /* Prevenir auto-zoom en iOS al enfocar campos de texto */
+    .chat-input { font-size: 16px; }
   }
 </style>
