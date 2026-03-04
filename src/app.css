@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cursor-x: 0px;
+  --cursor-y: 0px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    cursor: none;
+  }
+  
+  ::selection {
+    background: rgba(200, 0, 90, 0.4);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-dev-primary to-dev-light;
+  }
+  
+  .btn-primary {
+    @apply font-mono-tech text-xs tracking-widest uppercase px-8 py-3 bg-[#C8005A] text-white 
+           transition-all duration-300 hover:bg-[#FF1A7B] hover:shadow-[0_0_32px_rgba(200,0,90,0.8)]
+           hover:-translate-y-0.5;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  }
+  
+  .btn-outline {
+    @apply font-mono-tech text-xs tracking-widest uppercase px-8 py-3 bg-transparent text-dev-text
+           border border-white/20 transition-all duration-300 hover:border-dev-primary hover:text-dev-primary;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  }
+  
+  .section-tag {
+    @apply font-mono-tech text-xs tracking-[0.2em] text-[#FF1A7B] uppercase flex items-center gap-2 mb-4;
+    text-shadow: 0 0 10px rgba(255,26,123,0.3);
+  }
+  
+  .section-tag::before {
+    content: '';
+    @apply w-5 h-px bg-dev-primary shadow-[0_0_7px_#C8005A];
+  }
+  
+  .glass-panel {
+    @apply backdrop-blur-xl bg-dev-bg/80 border border-dev-primary/20;
+  }
+  
+  .grid-bg {
+    background-image: 
+      linear-gradient(rgba(200, 0, 90, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200, 0, 90, 0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  
+  .scanline {
+    background: repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 3px,
+      rgba(200, 0, 90, 0.016) 3px,
+      rgba(200, 0, 90, 0.016) 4px
+    );
+    pointer-events: none;
+  }
+  
+  .service-card {
+    @apply bg-dev-bg p-8 relative overflow-hidden transition-all duration-300
+           border border-dev-primary/10 hover:border-dev-primary/30 hover:bg-dev-primary/5;
+  }
+  
+  .service-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-dev-primary/10 to-transparent opacity-0 transition-opacity duration-300;
+  }
+  
+  .service-card:hover::before {
+    @apply opacity-100;
+  }
+  
+  .glitch-text {
+    position: relative;
+  }
+  
+  .fade-up {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-600 { animation-delay: 600ms; }
+  .animation-delay-800 { animation-delay: 800ms; }
+  .animation-delay-1000 { animation-delay: 1000ms; }
+}
